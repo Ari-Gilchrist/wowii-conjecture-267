@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 267 is false (a 14-vertex counterexample of girth 5)"
+  description: >-
+    A Lean 4 / Mathlib disproof of Conjecture 267 of E. DeLaViña's "Written on the Wall II"
+    (a conjecture of the computer program Graffiti.pc, posted Feb. 23, 2007, status O): "If G is
+    a simple connected graph such that girth(G) ≥ 5, then γ_t(G) ≥ CEIL[dist_avg(A,V)], where A
+    is the set of minimum degree vertices." The counterexample is a connected graph on 14
+    vertices and 16 edges with girth exactly 5 (graph6 M???C@?G?oA_w_A{?). Its unique vertex of
+    minimum degree has distance sum 67 to the other vertices, so ⌈dist_avg(A,V)⌉ = ⌈67/13⌉ = 6,
+    while {3, 6, 11, 12, 13} is a total dominating set, so γ_t(G) = 5. An exhaustive nauty search
+    shows no connected graph of girth at least 5 on at most 13 vertices is a counterexample.
+    Because the girth is exactly 5, the disproof holds whether acyclic graphs are given girth 0
+    (Mathlib's convention, used in the statement) or infinite girth.
+  authors:
+    - "Ari Gilchrist"
+  responsible_maintainers:
+    - "Ari Gilchrist"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A 14-vertex counterexample to Written on the Wall II Conjecture 267"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First presentation of this counterexample, given in this repository (README.md and the
+      Lean development). It was found by exhaustive computer search over connected graphs of
+      girth at least 5 (nauty geng -c -t -f). A search on 28 Nov 2026 of the WOWII open and
+      resolved pages (Wayback snapshots of July 2026), the Palomar registry, the
+      formal-conjectures repository and its WOWII issues and pull requests, GitHub and the web
+      found no earlier refutation. Desormeaux and Henning (J. Comb. Optim. 31 (2016) 52–66)
+      settle Graffiti.pc conjectures 243, 251, 253 and 256, not 267.
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 267"
+    authors: ["Ermelinda DeLaViña"]
+    contributors:
+      - name: "Graffiti.pc"
+        role: "computer program that generated the conjecture"
+    id: "http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html"
+    type: "web discussion"
+    location: "Conjecture 267 (Feb. 23, 2007)"
+    relationship: "background"
+    note: "Source of the conjecture and of the definitions of γ_t and dist_avg(S,V); listed there with status O (open)."
+    author_endorsement: "not-contacted"
+  - title: "Lower bounds on the total domination number of a graph"
+    authors: ["Wyatt J. Desormeaux", "Michael A. Henning"]
+    id: "doi:10.1007/s10878-014-9708-2"
+    type: "paper"
+    relationship: "background"
+    note: "Related work on other Graffiti.pc total-domination conjectures (243, 251, 253, 256); checked to confirm it does not address 267. Not used in the proof."
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C12", "05C38"]
+
+status:
+  scope: >-
+    Complete disproof of WOWII Conjecture 267 as formalised in Challenge.lean, by an explicit
+    counterexample.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture267.conjecture267_false"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code (VS Code extension)"
+      tool_setup: >-
+        Single interactive agent session with shell access: Python/networkx and nauty geng for
+        exhaustive computer search, web search for the literature check, and the local
+        Lean/Lake toolchain for compiling the formalisation.
+      cost:
+        wall_time: "a few hours within a longer interactive session (28 November 2026)"
+        spend_usd: "subscription-based usage"
+        hardware: "API-only model; a laptop for Lean builds and computer search"
+      prompting_notes: >-
+        The human asked the agent to keep going until some genuinely open problem was resolved
+        in Lean. The agent assembled the list of open WOWII conjectures, implemented the graph
+        invariants, searched small graphs for counterexamples, found this one, wrote the formal
+        statement and the Lean proof, and ran the literature check; the human obtained the
+        Desormeaux–Henning paper so it could be checked.
+  spend_usd: "subscription-based usage"
+  notes: >-
+    The counterexample and the Lean code were produced by an AI agent; the human author
+    directed the work.
+
+fidelity:
+  divergences: >-
+    The conjecture is not in google-deepmind/formal-conjectures, so the statement in
+    Challenge.lean was written for this project, following the WOWII glossary: γ_t(G) is the
+    least size of a set D with every vertex adjacent to a vertex of D; dist_avg(S,V) is the
+    average of dist(s,v) over pairs with s ∈ S, v ∈ V and dist(s,v) > 0; A is the set of
+    vertices of minimum degree; girth is Mathlib's SimpleGraph.girth (0 for acyclic graphs). The
+    counterexample has girth exactly 5, so the alternative reading with infinite girth for
+    acyclic graphs is refuted as well. The ceiling is Int.ceil of a real number.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    The Lean proof compiles with no sorry, and #print axioms reports only propext,
+    Classical.choice and Quot.sound. The elaborated Challenge and Solution statements and
+    definitions (with pp.all) were compared textually and are identical. The counterexample's
+    invariants were also checked independently in Python.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture267"
+  statements:
+    - source: "WOWII Conjecture 267 (negation)"
+      lean: "WrittenOnTheWallII.GraphConjecture267.conjecture267_false"
+      module: "Challenge / Solution"
+      status: "disproved"
+
+acknowledgements: >-
+  The counterexample and the formal proof were found and written by Claude Opus 5.5
+  (Anthropic), working as an agent in Claude Code under the direction of Ari Gilchrist; Claude
+  is credited here and in automation.methods because Palomar reserves the authors field for
+  humans.
