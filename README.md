@@ -25,7 +25,7 @@ An exhaustive search with nauty `geng -c -t -f` checked every connected graph of
 
 ## Lean formalisation
 
-- `Challenge.lean` states the conjecture as `Conjecture267`, together with the definitions, and the claim `conjecture267_false : ¬ Conjecture267`, left as `sorry`.
+- `Challenge.lean` gives the definitions and the theorem `conjecture267_false`, whose statement is the full negation of the conjecture written out explicitly. The proof is deliberately omitted there (Palomar's challenge format); it is in `Solution.lean`.
 - `Solution.lean` proves it. It uses Lean 4 v4.36.0 with Mathlib, has no `sorry`, and uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 - Distances are bounded below using a breadth-first-search potential, and connectivity is shown via BFS parents. Girth 5 comes from the absence of triangles and 4-cycles, together with an explicit 5-cycle.
 

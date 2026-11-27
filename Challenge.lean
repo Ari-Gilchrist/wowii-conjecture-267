@@ -52,15 +52,13 @@ noncomputable def distAvg (G : SimpleGraph V) (S : Finset V) : ℝ :=
   let P := (S ×ˢ (univ : Finset V)).filter fun p => 0 < G.dist p.1 p.2
   (∑ p ∈ P, (G.dist p.1 p.2 : ℝ)) / P.card
 
-/-- WOWII Conjecture 267 as stated: every simple connected graph `G` with `girth(G) ≥ 5`
-satisfies `γ_t(G) ≥ ⌈dist_avg(A,V)⌉`. -/
-def Conjecture267 : Prop :=
-  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
-    G.Connected → 5 ≤ G.girth →
-      ⌈distAvg G (minDegreeVertices G)⌉ ≤ (totalDominationNumber G : ℤ)
-
-/-- **WOWII Conjecture 267 is false.** -/
-theorem conjecture267_false : ¬ Conjecture267 := by
+/-- **WOWII Conjecture 267 is false.** The conjecture states that every simple connected graph
+`G` with `girth(G) ≥ 5` satisfies `γ_t(G) ≥ ⌈dist_avg(A,V)⌉`, where `A` is the set of minimum-degree
+vertices; this theorem is its negation, written out in full. -/
+theorem conjecture267_false :
+    ¬ ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
+        G.Connected → 5 ≤ G.girth →
+          ⌈distAvg G (minDegreeVertices G)⌉ ≤ (totalDominationNumber G : ℤ) := by
   sorry
 
 end WrittenOnTheWallII.GraphConjecture267
