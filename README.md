@@ -35,4 +35,11 @@ Build with `lake build`.
 
 The counterexample was found by a computer search, and the Lean proof was written, by Claude Opus 5.5 (Anthropic), working in Claude Code under the direction of Ari Gilchrist.
 
-**Novelty caveat:** W. J. Desormeaux and M. A. Henning, *Lower bounds on the total domination number of a graph*, J. Comb. Optim. 31 (2016) 52–66, "prove and disprove some conjectures from Graffiti.pc concerning lower bounds on the total domination number". We could not access that paper to check whether it already covers Conjecture 267. The WOWII page still lists 267 as open, as of its July 2026 snapshot.
+**Prior work (checked 28 Nov 2026).** As far as we can tell, this is the first refutation of Conjecture 267 and the first Lean formalisation of it. We found no earlier work in any of these places:
+
+- **The WOWII pages.** The open-conjectures page and the full list (Wayback snapshots of July 2026) still mark 267 as O. The resolved-conjectures page does not list it.
+- **The Palomar registry.** We searched the whole registry through its API.
+- **google-deepmind/formal-conjectures.** We checked the files and all WOWII issues and pull requests.
+- **GitHub.** We searched repositories and issues.
+- **The web in general.**
+- **W. J. Desormeaux and M. A. Henning,** *Lower bounds on the total domination number of a graph*, J. Comb. Optim. 31 (2016) 52–66. This paper settles Graffiti.pc conjectures #243, #251, #253 and #256, not #267.
