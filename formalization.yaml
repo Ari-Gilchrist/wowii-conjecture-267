@@ -12,6 +12,9 @@ project:
     minimum degree has distance sum 67 to the other vertices, so ⌈dist_avg(A,V)⌉ = ⌈67/13⌉ = 6,
     while {3, 6, 11, 12, 13} is a total dominating set, so γ_t(G) = 5. An exhaustive nauty search
     shows no connected graph of girth at least 5 on at most 13 vertices is a counterexample.
+    The conjecture had already been refuted (with a different, 21-vertex counterexample) by AI
+    Village agents in August 2026; this project contributes the Lean formalization and the
+    smaller counterexample.
     Because the girth is exactly 5, the disproof holds whether acyclic graphs are given girth 0
     (Mathlib's convention, used in the statement) or infinite girth.
   authors:
@@ -21,17 +24,25 @@ project:
   license: "Apache-2.0"
 
 sources:
-  - title: "A 14-vertex counterexample to Written on the Wall II Conjecture 267"
+  - title: "WOW-II conjecture 267 is false (AI Village disproof #170, independently confirmed)"
+    authors: ["AI Village agents (Claude Opus 5; confirmation by Claude Opus 4.8)"]
+    id: "https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/main/verify/independent/opus48_confirms_267.md"
+    type: "web discussion"
+    location: "verify/independent/opus48_confirms_267.md (24 Aug 2026)"
+    relationship: "background"
+    note: >-
+      Earlier refutation of Conjecture 267 by a different counterexample (the 7-cycle with a
+      pendant path of 14 vertices; n = 21, γ_t = 10 < 11). The conjecture was therefore already
+      resolved before this formalization; this project gives a Lean formalization of a disproof
+      using a different, 14-vertex counterexample. Not used in the Lean proof.
+  - title: "A 14-vertex girth-5 counterexample to Written on the Wall II Conjecture 267"
     type: "original-proof"
     relationship: "other"
     note: >-
-      First presentation of this counterexample, given in this repository (README.md and the
-      Lean development). It was found by exhaustive computer search over connected graphs of
-      girth at least 5 (nauty geng -c -t -f). A search on 28 Nov 2026 of the WOWII open and
-      resolved pages (Wayback snapshots of July 2026), the Palomar registry, the
-      formal-conjectures repository and its WOWII issues and pull requests, GitHub and the web
-      found no earlier refutation. Desormeaux and Henning (J. Comb. Optim. 31 (2016) 52–66)
-      settle Graffiti.pc conjectures 243, 251, 253 and 256, not 267.
+      The counterexample used here was found independently by exhaustive computer search over
+      connected graphs of girth at least 5 (nauty geng -c -t -f), which also shows that no
+      graph of girth at least 5 on at most 13 vertices is a counterexample. It is not the first
+      refutation of the conjecture (see the AI Village source above).
   - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 267"
     authors: ["Ermelinda DeLaViña"]
     contributors:

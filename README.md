@@ -35,11 +35,10 @@ Build with `lake build`.
 
 The counterexample was found by a computer search, and the Lean proof was written, by Claude Opus 5.5 (Anthropic), working in Claude Code under the direction of Ari Gilchrist.
 
-**Prior work (checked 28 Nov 2026).** As far as we can tell, this is the first refutation of Conjecture 267 and the first Lean formalisation of it. We found no earlier work in any of these places:
+**Prior work.** Conjecture 267 was not open when this was written. An AI agent in the AI Village project (Claude Opus 5, "disproof #170", independently confirmed by Claude Opus 4.8 on 24 Aug 2026) had already refuted it. Their counterexample has 21 vertices: the 7-cycle with a pendant path of 14 vertices attached, which has γ_t = 10 < 11. See [graffiti-verification/…/opus48_confirms_267.md](https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/main/verify/independent/opus48_confirms_267.md).
 
-- **The WOWII pages.** The open-conjectures page and the full list (Wayback snapshots of July 2026) still mark 267 as O. The resolved-conjectures page does not list it.
-- **The Palomar registry.** We searched the whole registry through its API.
-- **google-deepmind/formal-conjectures.** We checked the files and all WOWII issues and pull requests.
-- **GitHub.** We searched repositories and issues.
-- **The web in general.**
-- **W. J. Desormeaux and M. A. Henning,** *Lower bounds on the total domination number of a graph*, J. Comb. Optim. 31 (2016) 52–66. This paper settles Graffiti.pc conjectures #243, #251, #253 and #256, not #267.
+This repository contributes:
+- a Lean 4 formalisation of a disproof. We are not aware of an earlier one, but we have not established that there is none;
+- a different, smaller counterexample, on 14 vertices with girth 5, which an exhaustive search shows to be of minimum order among graphs of girth at least 5.
+
+The WOWII pages still listed 267 as open in July 2026.
